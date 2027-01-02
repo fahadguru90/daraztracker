@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daraz profit margins</title>
+<meta name="claude:search" content="A dashboard comparing wholesale prices from Karachi Central Plaza shops with Daraz.pk selling prices. It ranks items by Daraz demand and shows profit after Daraz commission, payment fee, handling fee and taxes. Filter by shop, search, margin and demand; open the supplier list. Like a product research or arbitrage tool for marketplace sellers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:light-dark(#0b1f4b,#070f26);--bg:light-dark(#eef1f7,#0c1430);--panel:light-dark(#fff,#111c3d);--ink:light-dark(#101418,#e8ecf6);--mute:light-dark(#5a6478,#98a3bd);--line:light-dark(#dde2ec,#24305a);--acc:light-dark(#e0115f,#ff4b8b);--bar:light-dark(#257de0,#338ced);--bad:light-dark(#b42318,#ff7a6e);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#a7afbf,#5b6684);--s4:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff;padding:28px 16px 34px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font:700 clamp(28px,4.5vw,46px)/1.08 "Red Hat Display",sans-serif;margin:0 0 8px;max-width:22ch}
+h2{font:700 22px/1.2 "Red Hat Display",sans-serif;margin:0 0 12px}
+header p{margin:0;color:#c7d0e6;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 30px/1.1 "Red Hat Display",sans-serif}
+.kpi b.acc{color:#ff6fa3}.kpi span{font-size:14px;color:#c7d0e6}
+main{padding:20px 0 60px}
+section{background:var(--panel);border-radius:12px;padding:18px;margin-bottom:18px;border:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+input[type=search]{width:min(320px,80vw)}input[type=number]{width:110px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:4px 0 10px;position:sticky;top:0;background:var(--panel);padding:6px 0;z-index:1}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars .b{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.bars .t{display:flex;justify-content:space-between;gap:10px}.bars .t a{color:var(--ink);text-decoration:none;font-weight:600}.bars .t a:hover{text-decoration:underline}
+.stk{position:relative;display:flex;gap:2px;height:18px;margin:6px 0 4px}.stk div{height:100%}.stk .mk{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--bad);border-radius:2px}.stk div:first-child{border-radius:4px 0 0 4px}.stk div:last-child{border-radius:0 4px 4px 0}
+.cat{font-size:13px;color:var(--mute);margin-top:3px}.cat b{color:var(--ink);font-weight:600}.sug{color:var(--acc);font-weight:600}
+.lnk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:12px}.lnk .lab{color:var(--mute);margin-left:4px}.lnk .lab:first-child{margin-left:0}
+.ic{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}.ic:hover{border-color:currentColor}
+.ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ic svg circle{fill:currentColor;stroke:none}
+.ic.dz{color:#d35400}.ic.src{color:var(--acc)}
+.vals{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.vals b{color:var(--ink);font-weight:600}
+.rows .r{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) 70px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.track{background:var(--line);border-radius:4px;height:14px;position:relative}
+.fill{background:var(--bar);height:100%;border-radius:0 4px 4px 0}
+.fill.neg{background:var(--bad)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+@media(min-width:601px){#tbl td:first-child{min-width:210px}}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--ink);font-weight:600}.neg{color:var(--bad);font-weight:600}.hi{color:var(--acc);font-weight:700}
+a{color:var(--bar)}
+.small{font-size:13px;color:var(--mute)}
+.warn{background:light-dark(#fff4d6,#3a2f0a);border:1px solid light-dark(#f2c94c,#7a5f10);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--bar);font-size:13px}
+.fees td{border:0;padding:3px 6px}
+.det{margin-top:6px}.more{margin-top:8px;overflow-wrap:anywhere}.more[hidden]{display:none}.more h3{font-size:14px;margin:12px 0 4px}.more ul{list-style:none;margin:0;padding:0}.more li{padding:4px 0}.dt{max-width:460px}.dt td{padding:2px 6px 2px 0}.dt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.rows .r{grid-template-columns:minmax(0,1fr) 64px}.rows .r .track{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ph{display:none} /* price history needs the PC's own server */
+.views{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid rgba(255,255,255,.12)}
+.views .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;align-items:center}
+.views a{color:#c7d0e6;text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.views a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}.views a:hover{color:#fff}
+.views .note{margin-left:auto;color:#98a3bd;font-size:13px}
+
+.sub{background:var(--band);border-bottom:1px solid rgba(255,255,255,.12)}.sub .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+.sub a{color:#c7d0e6;text-decoration:none;font-weight:600;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}.sub a:hover{color:#fff}.sub a[aria-current=page]{color:#fff;border-bottom-color:#ff6fa3}
+@media(max-width:600px){section{padding:14px 12px}}
+.ph{display:none!important} /* price history needs the PC's own server */
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<nav class="views" aria-label="Dashboards"><div class="wrap">
+<a href="#daraz" id="v-daraz" aria-current="page">Products</a>
+<a href="#review" id="v-review">Review</a>
+</div></nav>
+<div id="darazView">
+<nav class="sub" aria-label="Products"><div class="wrap"><a href="#daraz" id="v-sugg" aria-current="page">Suggested</a><a href="#posted" id="v-posted">Posted</a></div></nav>
+<header><div class="wrap">
+<h1 id="headline">Loading Central Plaza and Daraz prices…</h1>
+<p id="sub">Wholesale prices from Saddar shops (websites plus Sahoolat's WhatsApp broadcast) compared with what the same items sell for on Daraz, after every Daraz charge.</p>
+<p id="progress"></p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<main class="wrap">
+<div id="warn"></div>
+<section>
+<h2>Suggested products</h2>
+<p class="small" id="barsNote">Products not on Daraz yet that leave a profit, all in one list. All amounts are in Rs: Daraz price − dropshipper price − Daraz fees = profit. Dropshipper prices include their charges. The Daraz price is where most units sell, with sponsored ads and flash sales left out, for the same pack size. <b>Upload first</b> puts what many buy and few sell on top: the competing price is the one of the same ad that sells most now, and the profit there must be real. <b>Post?</b> says Post, Maybe or Skip and why, from the limits in the Rules box. In the header, a figure's name sorts by it; a column's title with ▾ explains its figures and filters them. Tap a picture to see it bigger.</p><p class="small" id="barsPend"></p>
+<div class="legend" style="position:static"><span><i style="background:var(--s1)"></i>Dropshipper, charges included</span><span><i style="background:var(--s2)"></i>Daraz fees</span><span><i style="background:var(--s4)"></i>Profit</span></div>
+<label class="small">Show <select id="barMode"><option value="best">All that leave a profit</option><option value="dem">Highest-demand items</option><option value="good">Items that clear 20%</option></select></label>
+<label class="small" style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="unv" style="min-height:auto;width:20px;height:20px"> Show unverified (title match only)</label>
+<div class="ctl">
+<label>Sort by<select id="sortBy"></select></label>
+<button id="sortDir" type="button">High to low</button>
+<label>Search<input type="search" id="q" placeholder="charger, earbuds, lipstick…"></label>
+<label>Supplier<select id="shop"><option value="">All suppliers</option></select></label>
+<label>Daraz price used<select id="basis"><option value="dlow5">Price where most units sell</option><option value="dtyp">Typical price (all matches)</option><option value="dmed">Median of matches</option><option value="dmin">Lowest match</option></select></label>
+<label>Payment<select id="pay"><option value="cod">Cash on delivery</option><option value="online">Online</option></select></label>
+<label style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="alt" style="min-height:auto;width:20px;height:20px"> Use suggested categories</label>
+<label>Min margin %<input type="number" id="minm" value="" step="5" inputmode="numeric"></label>
+</div>
+<div id="bars"></div>
+</section>
+<section>
+<h2>How profit is worked out</h2>
+<table class="fees"><tbody id="feesTbl"></tbody></table>
+<p class="small"><b>Score</b> (0 to 100, log-scaled) ranks items by profit per unit times what a typical Daraz seller has sold. "Sold per seller" leaves out the best-selling listing and divides the rest by the other sellers, so one hit listing cannot lift an item and crowded items rank lower. The score is cut when the margin is under 20% or fewer than 5 listings were found, and is 0 at a loss. Sold counts are all-time totals from Daraz, not monthly sales.</p>
+<p class="small">Demand (30d) runs from 0 to 100, log-scaled from the units the matching Daraz listings sold in the last 30 days (3,000 = 100). It is measured from each listing's own sold count once 3 days of history exist, and estimated from review dates until then. Items marked "lifetime" still use all-time sold and review counts. Daraz sets commission per sub-category, so check your own Seller Center rate before buying stock. Rates are the Daraz University structure effective 1 June 2026.</p>
+<p class="small" id="shops"></p>
+</section>
+</main>
+<main class="wrap" id="postedView" hidden><p class="small">Loading…</p></main>
+</div>
+
+<script src="details.js?v=13"></script>
+<script src="sheet.js?v=5"></script>
+<script src="publish-btn.js?v=4"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vis=r=>$('unv').checked||r.ver||!D.rows.some(x=>'ver' in x);
+const rs=n=>n==null?'':'Rs '+Math.round(n).toLocaleString('en-PK');
+const pct=n=>n==null?'':(n*100).toFixed(0)+'%';
+const ago=t=>{if(!t)return'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+' min ago':Math.round(m/60)+' h ago'};
+const d30=r=>r.units30!=null?`~${(+r.units30).toLocaleString()} sold/30d${r.flash30>0?` (${(+r.flash30).toLocaleString()} flash)`:''}${r.dbasis==='reviews'||r.dbasis==='mixed'?' (est. from reviews)':''}`:r.dbasis==='lifetime'?'(lifetime, no recent data yet)':'';
+const safeUrl=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+let D,sortK='score',sortD=-1;
+const pct1=m=>m<.2&&m>=.195||m<.1&&m>=.095?(m*100).toFixed(1)+'%':pct(m); // 19.6% must not read as 20%
+const handling=p=>p<=500?10:p<=1000?15:p<=2000?20:60;
+function calc(r,basis,useAlt){
+  const price=r[basis||$('basis').value];if(!price||r.cost==null)return null;
+  const alt=useAlt??$('alt').checked,rate=alt&&r.arate!=null?r.arate:r.rate;
+  const f=D.fees,com=price*rate,pay=price*f.payment,h=handling(price);
+  const tax=(com+pay+h)*f.tax_on_fees,wht=price*($('pay').value==='cod'?f.wht_cod:f.wht_online);
+  const charges=com+pay+h+tax+wht,pack=r.np?0:30,sf=r.hf==null?0:r.hf+r.hk;
+  const profit=price-charges-r.cost-pack-sf;
+  return {price,charges,profit,margin:profit/price,roi:profit/(r.cost+sf),com,pay,h,tax,wht,pack,sf};
+}
+// Opportunity: profit per unit x what a typical seller has sold, less for margins under 20% and under 5 listings to compare
+const oppRaw=(r,c)=>c.profit<=0?0:c.profit*(r.us||0)*Math.min(1,c.margin/.2)*Math.min(1,(r.lows||[]).length/5);
+let oppMax=1;
+const setMax=()=>{oppMax=Math.max(1,...D.rows.filter(r=>r.m>0&&vis(r)).map(r=>{const c=calc(r);return c?oppRaw(r,c):0}))};
+const score=(r,c)=>100*Math.log1p(oppRaw(r,c))/Math.log1p(oppMax);
+// The products under the page's own menus; the table sorts them and applies the filters under its headers
+const SORTS=[['up','Upload first',1],['cd','Sold a month per seller',1],['cp','Competing price',1],['cg','Profit at the competing price',1],['post','Post, Maybe, Skip',1],['score','Score (demand and profit)',1],['margin','Margin',1],['profit','Profit / unit',1],['dem','Demand (30d)',1],['us','Sold per seller',1],['sold','Sold (matches)',1],['sellers','Sellers',1],['cost','Dropshipper, all in',1],['price','Daraz price',1],['charges','Daraz fees',1],['n','Item name'],['cat','Daraz category'],['shop','Supplier'],['sku','SKU'],['ss','Sold by the confirmed ads',1],['m','Ads matched',1],['qty','Supplier stock',1],['want','In demand',1],['demv','Demand score',1],['note','Notes'],['be','Break-even price',1],['rate','Commission %',1],['in','In stock'],['acat','Suggested category'],['s30','Same product sold in 30 days',1],['rough','Rough profit a month',1],['low','Cheapest same ad',1],['room','Room for the price to fall',1],['roi','Profit on money put in',1]];
+$('sortBy').innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+const idOf=r=>r.shop+'|'+r.url;
+function rows(){
+  const q=$('q').value.trim().toLowerCase(),shop=$('shop').value,minm=$('minm').value;
+  let a=D.rows.filter(r=>r.m>0&&vis(r)&&(!q||[r.n,r.sku,...(r.also||[]),...(r.offers||[]).map(o=>o.n)].join(' ').toLowerCase().includes(q))&&(!shop||r.shop===shop)).map(r=>({...r,k:calc(r)})).filter(r=>r.k&&r.k.profit>0);
+  a.forEach(r=>r.score=score(r,r.k));
+  if($('barMode').value==='good')a=a.filter(r=>sure(r)&&r.k.margin>=.2);
+  if(minm!=='')a=a.filter(r=>r.k.margin*100>=+minm);
+  return a.map(r=>{const j=Sheet.judge(r,r.k,D.fees);return{...r,w:whole(r,r.k),j,be:j.be,rt:R(r)}});
+}
+const setSort=(k,d)=>{TABLE.sort(k,d);TABLE.top()};
+function catLine(r){
+  const cur=`Category used: <b>${esc(r.cat)} ${(r.rate*100).toFixed(1)}%</b>`+(r.cest?' (commission is an estimate)':'')+(r.cchk?' · <b class="neg">Category to check</b>':'')+(r.cwhy?` · ${esc(r.cwhy)}`:'');
+  if(!r.acat)return `<div class="cat">${cur}</div>`;
+  if(r.arate==null)return `<div class="cat">${cur} · <span class="sug">Suggested: ${esc(r.acat)}</span> (${esc(r.awhy)}; check its commission in Seller Center)</div>`;
+  const a=calc(r,'dlow5',false),b=calc(r,'dlow5',true),d=b.profit-a.profit;
+  return `<div class="cat">${cur} · <span class="sug">Suggested: ${esc(r.acat)} ${(r.arate*100).toFixed(1)}%</span>, margin ${pct(a.margin)} → <b>${pct(b.margin)}</b> (+${rs(d)} per unit) · ${esc(r.awhy)}</div>`;
+}
+const who=r=>(r.shop||'').replace(' Dropshipping','');
+const cuNote=a=>{const n=a.filter(r=>r.cu).length;return n?` (${n.toLocaleString()} with supplier charge not known)`:''};
+const checksLine=()=>{const a=D.checks||[],hm=t=>new Date(t*1000).toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true});return a.length?'. Supplier prices last checked: '+a.map(x=>`${who(x)} ${hm(x.t)}${x.t-x.all>5400?` (all of them since ${hm(x.all)})`:''}`).join(', '):''};
+const sure=r=>r.ver||((r.lows||[]).length>=5&&r.lv>=3);
+const wantedAt=()=>{const t=new Date(D.wanted||NaN);return isNaN(t)?'':'. In-demand list checked '+t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+function summary(){
+  const m=[...D.rows,...(D.posted||[])].filter(r=>r.m>0&&vis(r)).map(r=>({...r,c:calc(r)})).filter(r=>r.c&&r.c.profit>0),g=D.progress;
+  const solid=m.filter(sure),good=solid.filter(r=>r.c.margin>=.2);
+  const checked=g?g.checked:D.rows.filter(r=>r.chk).length,total=g?g.total:D.rows.length;
+  $('progress').textContent=g?`${checked.toLocaleString()} of ${total.toLocaleString()} products checked, ${m.length.toLocaleString()} make a profit, ${m.filter(r=>r.c.margin>=.2).length.toLocaleString()} make 20% or more${cuNote(m.filter(r=>r.c.margin>=.2))}${wantedAt()}${checksLine()}`:'';
+  $('headline').textContent=m.length?`${good.length} of the ${solid.length.toLocaleString()} items matched to the same product on Daraz (${pct(good.length/Math.max(1,solid.length))}) clear a 20% margin after Daraz fees${cuNote(good)}`:D.rows.some(r=>r.m>0)?'Checking photos: no item is confirmed as the same product yet':D.rows.length?'Waiting for the first Daraz comparison':'No products yet, the suppliers are being checked';
+  let nb=$('oshiNotice');if(D.notice&&!nb){nb=document.createElement('p');nb.id='oshiNotice';nb.className='neg';nb.style.fontWeight=600;$('headline').after(nb)}if(nb)nb.textContent=D.notice||'';
+  const k=[[total.toLocaleString(),'items in Source price lists'],[checked.toLocaleString(),'looked up on Daraz so far'],[m.length.toLocaleString(),'of those that make a profit'],[good.length.toLocaleString(),'of those with 20%+ margin'+cuNote(good),'acc']];
+  $('kpis').innerHTML=k.map(([v,l,c])=>`<div class="kpi"><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('')+`<div class="kpi"><b>${ago(D.updated)}</b><span>last refresh, every hour</span></div>`;
+  const pend=D.rows.filter(r=>r.m>0&&r.lv<6).length,hid=D.rows.filter(r=>r.m>0&&r.lv>=6&&!r.ver).length;$('barsPend').textContent=(hid?`${hid} items are ${$('unv').checked?'shown but':'hidden because they are'} unverified: only the title fits, not the photo. Answer them in the Review tab. `:'')+(pend?`${pend} items are still waiting for their first photo check, over the next few hourly runs.`:'');
+  $('v-sugg').textContent=`Suggested (${D.rows.filter(r=>r.m>0&&vis(r)&&calc(r)?.profit>0).length.toLocaleString()})`;
+  const all=rows();pickBar(all);TABLE.draw(all.filter(r=>!verdict||r.j.v===verdict));
+}
+const TEXT=['n','cat','sku','note','shop','acat','want','in'];
+const n0=n=>n==null?'':(+n).toLocaleString('en-PK');
+// whole rupees; the Daraz fees cell takes up the rounding, so every row adds up
+const whole=(r,k)=>Sheet.sum(k,r.cost);
+const notes=r=>[r.ss?r.ss<10&&'Few sales':Sheet.unsure(r)?'Not surely the same product':'No sales yet',r.qty!=null&&r.qty<=10&&'Stock low',r.sq>1&&`Priced as a pack of ${r.sq}`,r.cu&&'Charge not known',r.cchk&&'Category to check',r.check&&'Check before first order: '+r.check].filter(Boolean).join(', ');
+const nc=(k,l,w,v,x={})=>({k,l,w,n:1,f:'num',v,h:r=>n0(v(r)),...x}),C=Sheet.cols,clamp=s=>`<div class="cl" title="${esc(s)}">${esc(s)}</div>`;
+const R=r=>$('alt').checked&&r.arate!=null?r.arate:r.rate;
+const COLS=[C.pic,C.sku,C.n,C.post(),C.why,C.go,
+  nc('profit','Profit Rs',88,r=>r.w.g,{s:'Profit',t:'Profit on one sale'}),nc('margin','Profit %',82,r=>r.k.margin*100,{s:'Margin',t:'Profit as a share of the Daraz price',h:r=>`<span class="${r.k.margin>=.25?'hi':''}">${pct1(r.k.margin)}</span>`}),nc('price','Daraz price',104,r=>r.w.P,{s:'Usual',t:'The price where most units sell, unless another price is picked above'}),
+  nc('ss','Sold',74,r=>r.ss??null,{s:'So far',t:'Sold so far by the ads confirmed as the same product, which set the price'}),C.s30,C.sn,C.rough,...C.shops(r=>r),
+  ...C.comp,...C.sum('Usual Daraz price','at the Daraz price picked above'),...C.market,
+  {k:'want',l:'In demand',blk:1,f:'set',t:'On Daraz\'s own in-demand list',v:r=>r.want?'Yes':'',h:r=>r.want?'<span class="tag">In demand</span>':''},nc('score','Score',78,r=>Math.round(r.score),{t:'0 to 100: profit per sale times what a typical Daraz seller has sold'}),C.ads,{k:'shop',l:'Supplier',s:'Used',f:'set',t:'The supplier whose price is in the profit',v:who},{k:'sup',l:'Supplier page',blk:1,csv:r=>r.url,h:r=>safeUrl(r.url)!=='#'?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(who(r))} page</a>`:''},
+  nc('charges','Daraz fees',102,r=>r.w.f,{s:'Daraz total',t:'Commission, payment fee, handling fee and taxes together'}),C.bar(r=>r.k),
+  {...nc('dem','Similar ads, 30 days',154,r=>r.units30??null,{s:'Similar, 30d',t:'Sold in 30 days by every ad with a matching name, also other products. Empty until 3 days of history exist'}),h:r=>`<span title="${esc(d30(r))}">${r.units30!=null?n0(r.units30):''}</span>`},nc('demv','Demand score',114,r=>r.dem??null,{s:'Demand',t:'0 to 100, from what every matching ad sold'}),nc('us','Sold per seller',118,r=>r.us==null?null:Math.round(r.us),{s:'Per seller',t:'Without the best-selling ad, divided by the other sellers'}),nc('sold','Sold (matches)',118,r=>r.sold??null,{s:'Similar, all',t:'Sold so far by every matching ad'}),nc('sellers','Sellers (matches)',134,r=>r.sellers??null,{s:'Similar',t:'Sellers of every matching ad'}),nc('m','Ads matched',108,r=>r.m,{s:'Ads',t:'Daraz ads whose name fits; only the confirmed ones set the price'}),
+  nc('qty','Supplier stock',114,r=>r.qty??null,{s:'Stock',t:'How many the supplier has, when it says so'}),{k:'in',l:'In stock',f:'set',v:r=>r.stock?'Yes':'No'},{k:'ck',l:'Supplier checked',s:'Checked',n:1,t:'When the supplier\'s price and stock were last read',v:r=>r.ck??null,h:r=>r.ck?new Date(r.ck*1000).toLocaleString('en-GB',{...(Date.now()-r.ck*1000>72e6?{day:'numeric',month:'short'}:{}),hour:'numeric',minute:'2-digit',hour12:true}):'',csv:r=>r.ck?new Date(r.ck*1000).toLocaleString('en-GB'):''},{k:'cat',l:'Category',blk:1,f:'text',v:r=>$('alt').checked&&r.arate!=null?r.acat:r.cat==='Category to check'?'':r.cat,h(r){return clamp(this.v(r)||'')}},
+  {k:'acat',l:'Suggested category',blk:1,off:1,f:'text',t:'A category with a lower commission that the product fits as well',v:r=>r.acat?r.acat+(r.arate==null?' (rate to check)':` ${(r.arate*100).toFixed(1)}%`):'',h(r){return this.v(r)?'Or: '+clamp(this.v(r)):''}},{k:'note',l:'Notes',blk:1,f:'text',v:notes,h:r=>notes(r)?`<span class="small">${esc(notes(r))}</span>`:''},C.det];
+const G={id:['pic','sku'],name:['n','want','ads'],post:['post','why','go'],profit:['cp','cg','profit','margin','roi'],price:['price','be','room','low','cl'],sales:['cd','cn','cs','s30','ss','dem','sold','demv'],sell:['sn','sellers','m','us','rough','score'],shops:['at-Oshi','at-DZ','at-Reseller Hub'],sum:['cprice','cost','com','payf','hand','tax','wht','charges','costs','cprofit'],cat:['cat','acat','rate','note'],stock:['shop','qty','in','ck','sup'],end:['bar','det']};
+const LAYOUTS={L:[{t:'Picture',w:62,c:G.id},{t:'Product and ads',w:182,c:G.name},{t:'Post?',w:92,c:G.post},{t:'Profit',w:88,c:G.profit},{t:'Price',w:106,c:G.price},{t:'Sold',w:112,c:G.sales},{t:'Sellers',w:104,c:G.sell},{t:'Supplier price',w:104,c:G.shops},{t:'Profit sum',w:222,two:1,c:G.sum},{t:'Category',w:112,c:G.cat},{t:'Supplier',w:112,c:G.stock},{t:'Details',w:74,c:G.end}],
+  M:[{t:'Picture',w:62,c:G.id},{t:'Product',w:158,c:[...G.name,...G.cat]},{t:'Post?',w:92,c:[...G.post,...G.end]},{t:'Profit',w:98,c:[...G.profit,...G.price]},{t:'Sold and sellers',w:112,c:[...G.sales,...G.sell]},{t:'Supplier',w:112,c:[...G.shops,...G.stock]},{t:'Profit sum',w:116,c:G.sum}],
+  S:[{t:'Product',c:G.id},{t:'Post?',c:['n','want','post','why','go']},{t:'Profit',c:[...G.profit,'price','be']},{t:'More',rest:[{t:'Daraz ads',c:['ads']},{t:'Supplier prices',c:G.shops},{t:'Profit sum',c:G.sum},{t:'Price, sales and sellers',c:['room','low',...G.sales,...G.sell]},{t:'Category and supplier',c:[...G.cat,...G.stock]},{t:'',c:G.end}]}]};
+const SAVED=(()=>{try{return JSON.parse(localStorage.getItem('suggested-view'))||{}}catch(e){return{}}})(),KEEP=['q','shop','basis','pay','minm','alt','unv','barMode'];
+const keep=()=>{for(const i of KEEP)SAVED[i]=$(i).type==='checkbox'?$(i).checked:$(i).value;try{localStorage.setItem('suggested-view',JSON.stringify(SAVED))}catch(e){}};
+const put=i=>{if(!(i in SAVED))return;const e=$(i);if(e.type==='checkbox')e.checked=SAVED[i];else if(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===SAVED[i]))e.value=SAVED[i]};
+KEEP.forEach(put);
+const menu=(k,d)=>{sortK=k;sortD=d;$('sortBy').value=SORTS.some(s=>s[0]===k)?k:'';$('sortDir').textContent=TEXT.includes(k)?(d<0?'Z to A':'A to Z'):d<0?'High to low':'Low to high'};
+const byScore=(x,y,d)=>{if(!x.want!==!y.want)return x.want?-1:1;if(!x.want&&!x.ss!==!y.ss)return x.ss?-1:1;return(x.score-y.score)*d||y.k.profit-x.k.profit}; // in demand on Daraz = first, never sold yet = last
+const byDem=(x,y,d)=>{const g=r=>r.units30!=null?0:r.dem!=null?1:2,v=r=>r.units30??r.dem??0;return g(x)-g(y)||(v(x)-v(y))*d}; // real 30-day sales first, all-time ("lifetime") items after
+const byPost=(x,y,d)=>(Sheet.VERDICTS.indexOf(x.j.v)-Sheet.VERDICTS.indexOf(y.j.v))*-d||byScore(x,y,-1);
+let verdict=SAVED.verdict||'';const pickBar=Sheet.postBar($('bars'),()=>verdict,v=>{verdict=v;SAVED.verdict=v;keep();TABLE.top();render()},()=>render());
+const TABLE=Sheet($('sheetBox'),{id:'suggested',label:'Suggested products',file:'suggested',cols:COLS,rowId:idOf,layouts:LAYOUTS,v:3,was:['post','score'],sort:'up',cmp:{up:(x,y,d)=>Sheet.byUp(x,y,d),post:byPost,score:byScore,dem:byDem},tie:(x,y)=>y.k.profit-x.k.profit,onSort:menu,
+  open:r=>`<div class="t"><b>${esc(r.n)}</b></div>${catLine(r)}${itemDetails(r,r.k,D)}<p><a href="${esc(Sheet.search(r))}" target="_blank" rel="noopener">Search Daraz for this product, cheapest first</a></p>`,empty:()=>D.rows.length?'No items match these filters.':'No products yet, the suppliers are being checked.',
+  active:()=>['q','shop','minm'].filter(i=>$(i).value).length+($('barMode').value==='good')+!!verdict,clear(){verdict=SAVED.verdict='';for(const i of ['q','shop','minm'])$(i).value='';if($('barMode').value==='good')$('barMode').value='best';keep();render()}});
+menu(TABLE.state.sort,TABLE.state.dir);
+function render(){setMax();summary();(window.postedNow=()=>window.postedTab?.(D,calc))()}
+function init(d){
+  if(d.more){d.rows=[...d.rows,...d.more];d.more=null} // 20% and over with sales, then the other products with a profit
+  if(d.one)d.rows=[...d.one,...d.rows.filter(r=>!r.dup)]; // one row per product, at its cheapest supplier
+  if(d.rows.some(r=>r.li)){d.posted=[...(d.posted||[]),...d.rows.filter(r=>r.li)];d.rows=d.rows.filter(r=>!r.li)} // on Daraz, drafts too: the Posted view
+  D=d;
+  [...new Set(D.rows.map(r=>r.shop))].sort().forEach(s=>$('shop').insertAdjacentHTML('beforeend',`<option value="${esc(s)}">${esc(who({shop:s}))}</option>`));
+  const f=D.fees;
+  $('feesTbl').innerHTML=[['Daraz price','The price where most units sell among the ads for the same product, sponsored ads and flash-sale prices left out (median or single lowest from the menu). Listings that never sold are left out when 5 or more others have sold. A listing matches when it shares 65% of the item name, rare words counting more than common ones, every model number or size (like LP40, 20W) and costs at least 0.6 times the Source price. An item counts as verified when a listing uses the supplier\'s photo (📷), you said it is the same product (✓), or Claude judged it so from the ad (☑), and then only those listings set its price. Listings more than 40% above or below the item\'s middle price are left out'],['Suggested category','A lower-commission Daraz category the item genuinely belongs to as well (for example earbuds under Audio rather than Mobile accessories, an ESP32 or TP4056 module under Single board computers). Tick "Use suggested categories" to price everything that way. Daraz can move a listing that does not fit and charge that category\'s rate, so only use ones that match the product'],['Commission','By category, 2% (laptops) to 20% (jewellery, watches); most Central Plaza accessories 12.9%'],['Payment fee',pct(f.payment)+' of the price, COD and online'],['Handling fee','Rs 10 up to Rs 500, Rs 15 up to 1,000, Rs 20 up to 2,000, Rs 60 above'],['Sales tax on fees',pct(f.tax_on_fees)+' (Sindh) on commission, payment and handling fees'],['Withholding tax',`${pct(f.wht_cod)} COD, ${pct(f.wht_online)} online (s.153(2A))`],['Dropshipper, all in','What one order costs at the dropshipper: its price with all its charges included'],['Profit','Daraz price − Daraz fees − dropshipper, all in']].map(([a,b])=>`<tr><td><b>${a}</b></td><td>${esc(b)}</td></tr>`).join('');
+  $('shops').textContent='Shops: '+D.shops.map(s=>`${s.shop} ${s.count}${s.ok?'':' (last good copy; '+s.error+')'}`).join(' · ')+(D.saved||[]).map(s=>` · ${s.shop} ${(+s.count).toLocaleString()} saved, not compared (its real price is behind its login)`).join('')+`. Supplier prices ${ago(D.suppliers_updated)}, Daraz ${ago(D.daraz_updated)}.`;
+  if(D.daraz_blocked)$('warn').innerHTML=`<div class="warn">Daraz stopped answering during the last refresh (${esc(D.daraz_blocked)}). Earlier results are still shown.</div>`;
+  render();
+}
+['q','shop','basis','pay','minm','alt','unv'].forEach(id=>$(id).addEventListener(id==='alt'||id==='unv'?'change':'input',()=>{TABLE.top();keep();render()}));
+$('barMode').addEventListener('change',()=>{keep();setSort({best:'post',dem:'dem',good:'margin'}[$('barMode').value],-1);render()});
+$('sortBy').addEventListener('change',()=>{const k=$('sortBy').value;setSort(k,TEXT.includes(k)?1:-1);render()});
+$('sortDir').onclick=()=>{setSort(sortK,-sortD);render()};
+/* Data: the PC's latest copy, read from the project's files (daraz-system/pc-data/data.json) each time you open the page,
+   and re-checked every 2 minutes only while the page is open and in front. Viewers without project access get the copy
+   published with the page. */
+const SRC='daraz-system/pc-data/data.json';let files=null,rev=null,busy=false,first=true;
+const shopSel=$('shop'),shop0=shopSel.options[0].outerHTML;
+const show=d=>{const keep=shopSel.value||SAVED.shop||'';shopSel.innerHTML=shop0;init(d);if([...shopSel.options].some(o=>o.value===keep)){shopSel.value=keep;render()}};
+const fail=e=>{if(first){$('headline').textContent='Could not load the data file';$('sub').textContent=String(e?.message||e)}};
+async function fromPC(){
+  if(busy||!files||document.hidden)return;busy=true;
+  try{const head=await files.read(SRC,{length:1});
+    if(head.revision!==rev){let parts=[],off=0,r0=null;
+      while(true){const r=await files.read(SRC,{offset:off,length:26214400});if(r0&&r.revision!==r0)throw{code:'changed'};r0=r.revision;parts.push(r.bytes);off+=r.bytes.length;if(!r.bytes.length||off>=r.size)break}
+      const all=new Uint8Array(off);let o=0;for(const b of parts){all.set(b,o);o+=b.length}
+      show(JSON.parse(new TextDecoder().decode(all)));rev=r0;first=false}
+  }catch(e){if(first&&!D)fetch('data.json').then(r=>r.json()).then(d=>{first=false;show(d)}).catch(fail)}
+  busy=false}
+fetch('data.json').then(r=>r.json()).then(d=>{if(!D){show(d)}}).catch(fail);
+(async()=>{try{files=await claude.use('files')}catch(e){}if(files){fromPC();setInterval(fromPC,120000);document.addEventListener('visibilitychange',fromPC)}})();
+}
+</script>
+<script src="history.js?v=2"></script>
+<script src="act.js?v=4"></script>
+<script src="review.js?v=4"></script>
+<script src="review-list.js?v=11"></script>
+<script src="posted.js?v=12"></script>
+<script src="orders-tab.js"></script>
+</body></html>
